@@ -91,20 +91,34 @@ if (typedNameText && typingCaret) {
     finishTyping();
   } else {
     typedNameText.textContent = "";
+
     let characterIndex = 0;
 
-    const typeNextCharacter = () => {
+    const eraseName = () => {
+      if (typedNameText.textContent.length === 0) {
+        typingCaret.classList.remove("is-finished");
+        characterIndex = 0;
+        window.setTimeout(typeName, 500);
+        return;
+      }
+
+      typedNameText.textContent = typedNameText.textContent.slice(0, -1);
+      window.setTimeout(eraseName, 38);
+    };
+
+    const typeName = () => {
       if (characterIndex >= typedName.length) {
         typingCaret.classList.add("is-finished");
+        window.setTimeout(eraseName, 1800);
         return;
       }
 
       typedNameText.textContent += typedName.charAt(characterIndex);
       characterIndex += 1;
-      window.setTimeout(typeNextCharacter, 72);
+      window.setTimeout(typeName, 72);
     };
 
-    window.setTimeout(typeNextCharacter, 420);
+    window.setTimeout(typeName, 420);
   }
 }
 
