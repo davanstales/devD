@@ -41,7 +41,7 @@ function showPage() {
   });
 
   const pageName = pageLinks.find((link) => link.hash === `#${pageId}`).textContent;
-  document.title = pageId === "home" ? "David Dela Cruz" : `${pageName} — David Dela Cruz`;
+  document.title = pageId === "home" ? "Portfolio" : pageName;
 }
 
 setTheme(window.localStorage.getItem("portfolio-theme") || "dark");
