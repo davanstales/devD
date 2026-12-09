@@ -40,7 +40,8 @@ function showPage() {
     }
   });
 
-  document.title = `${pageLinks.find((link) => link.hash === `#${pageId}`).textContent} — David Alan Dela Cruz`;
+  const pageName = pageLinks.find((link) => link.hash === `#${pageId}`).textContent;
+  document.title = pageId === "home" ? "David Dela Cruz" : `${pageName} — David Dela Cruz`;
 }
 
 setTheme(window.localStorage.getItem("portfolio-theme") || "dark");
@@ -164,6 +165,38 @@ if (profileCard && window.matchMedia("(hover: hover)").matches) {
     profileCard.style.setProperty("--tilt-y", "0deg");
   });
 }
+
+const interactiveSurfaces = document.querySelectorAll(
+  ".home-page, .profile-card, .project-card, .skill-group, .language-card, .tool-card, .work-card, .certificate-card"
+);
+
+if (window.matchMedia("(hover: hover)").matches) {
+  interactiveSurfaces.forEach((surface) => {
+    surface.addEventListener("pointermove", (event) => {
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+      surface.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+      surface.classList.add("is-pointer-active");
+    });
+
+    surface.addEventListener("pointerleave", () => {
+      surface.classList.remove("is-pointer-active");
+    });
+  });
+}
+
+const rippleTargets = document.querySelectorAll(".button, .tab-link, .theme-toggle, .round-link, .social-link");
+rippleTargets.forEach((target) => {
+  target.addEventListener("pointerdown", (event) => {
+    const rect = target.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    ripple.className = "interaction-ripple";
+    ripple.style.left = `${event.clientX - rect.left}px`;
+    ripple.style.top = `${event.clientY - rect.top}px`;
+    target.append(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  });
+});
 
 document.querySelectorAll(".certificate-photo").forEach((photo) => {
   const revealPhoto = () => {

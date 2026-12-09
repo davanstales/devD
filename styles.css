@@ -1578,3 +1578,93 @@ h1 {
     font-size: 22px;
   }
 }
+
+.home-page,
+.profile-card,
+.project-card,
+.skill-group,
+.language-card,
+.tool-card,
+.work-card,
+.certificate-card {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+}
+
+.home-page::after {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 68%);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.home-page.is-pointer-active::after {
+  opacity: .5;
+}
+
+.project-card,
+.skill-group,
+.language-card,
+.tool-card,
+.work-card,
+.certificate-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-card::after,
+.skill-group::after,
+.language-card::after,
+.tool-card::after,
+.work-card::after,
+.certificate-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--pointer-x) var(--pointer-y), color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.project-card.is-pointer-active::after,
+.skill-group.is-pointer-active::after,
+.language-card.is-pointer-active::after,
+.tool-card.is-pointer-active::after,
+.work-card.is-pointer-active::after,
+.certificate-card.is-pointer-active::after {
+  opacity: 1;
+}
+
+.button,
+.tab-link,
+.theme-toggle,
+.round-link,
+.social-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.interaction-ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .18;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple-out .55s ease-out forwards;
+}
+
+@keyframes ripple-out {
+  to { opacity: 0; transform: translate(-50%, -50%) scale(10); }
+}
+
+.page-panel.is-entering article,
+.page-panel.is-entering .language-card,
+.page-panel.is-entering .tool-card,
+.page-panel.is-entering .work-card {
+  will-change: transform;
+}
