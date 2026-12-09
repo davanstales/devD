@@ -53,5 +53,13 @@ document.querySelector("#message-form").addEventListener("submit", (event) => {
   const subject = `Portfolio message from ${formData.get("name")}`;
   const body = `${formData.get("message")}\n\nReply to: ${formData.get("email")}`;
   const recipient = "davidalanlano@gmail.com";
-  window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const composeUrl = new URL("https://mail.google.com/mail/");
+  composeUrl.search = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: recipient,
+    su: subject,
+    body,
+  });
+  window.open(composeUrl, "_blank", "noopener,noreferrer");
 });

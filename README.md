@@ -11,9 +11,10 @@ in a browser to preview it.
   in `index.html`.
 - Edit the programming-language and tool tiles in the Skills section to match what you use.
 - Replace the certificate picture placeholders with your certificate images, names, and dates.
+- Update the footer's social profile URLs in `index.html` if your profile links change.
 - Update the email address in the Message section of `index.html` and the `recipient`
   constant in `script.js` to the same address.
 - Adjust the page title and description in the `<head>` of `index.html`.
 
-The Message form opens the visitor's default email app with their message prefilled; it
-does not send or store messages on a server.
+The Message form opens a prefilled Gmail compose window in a new tab; visitors sign in
+to Gmail and send the message themselves. The website does not send or store messages.
