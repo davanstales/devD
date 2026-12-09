@@ -75,6 +75,39 @@ themeToggle.addEventListener("animationend", () => themeToggle.classList.remove(
 window.addEventListener("hashchange", showPage);
 showPage();
 
+const typedNameText = document.querySelector("#typed-name-text");
+const typingCaret = document.querySelector(".typing-caret");
+const typedName = "David Alan Dela Cruz";
+
+if (typedNameText && typingCaret) {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const finishTyping = () => {
+    typedNameText.textContent = typedName;
+    typingCaret.classList.add("is-finished");
+  };
+
+  if (prefersReducedMotion.matches) {
+    finishTyping();
+  } else {
+    typedNameText.textContent = "";
+    let characterIndex = 0;
+
+    const typeNextCharacter = () => {
+      if (characterIndex >= typedName.length) {
+        typingCaret.classList.add("is-finished");
+        return;
+      }
+
+      typedNameText.textContent += typedName.charAt(characterIndex);
+      characterIndex += 1;
+      window.setTimeout(typeNextCharacter, 72);
+    };
+
+    window.setTimeout(typeNextCharacter, 420);
+  }
+}
+
 const activePageObserver = new MutationObserver(() => {
   const activePage = document.querySelector(".page-panel:not([hidden])");
   if (!activePage) return;

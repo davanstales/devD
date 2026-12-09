@@ -156,6 +156,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin-bottom: 20px; font-family: var(--font); font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; }
 h1 span { color: var(--headline-accent); }
+.typed-name { display: inline-block; min-height: 1.25em; }
+.typing-caret { display: inline-block; width: 2px; height: .82em; margin-left: 4px; background: var(--headline-accent); vertical-align: -.04em; animation: typing-caret-blink .75s step-end infinite; }
+.typing-caret.is-finished { animation-duration: 1.15s; }
+@keyframes typing-caret-blink { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
 .home-role { margin: 20px 0 12px; color: var(--text-strong); font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
 .intro { max-width: 450px; margin-bottom: 27px; color: var(--muted); font-size: 16px; line-height: 1.8; text-align: justify; }
 .home-actions { display: flex; align-items: center; gap: 24px; }
