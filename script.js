@@ -43,7 +43,7 @@ function showPage() {
   document.title = `${pageLinks.find((link) => link.hash === `#${pageId}`).textContent} — David Alan Dela Cruz`;
 }
 
-setTheme(window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light");
+setTheme(window.localStorage.getItem("portfolio-theme") || "dark");
 mobileMenuToggle.addEventListener("click", () => {
   setMobileMenuOpen(mobileMenuToggle.getAttribute("aria-expanded") !== "true");
 });
