@@ -174,6 +174,7 @@ h1 span { color: var(--headline-accent); }
 .portrait-orbit { position: absolute; width: 235px; height: 235px; border: 1px solid #536a4a42; border-radius: 50%; }
 .orbit-one { transform: translate(-36px, 42px); }
 .orbit-two { width: 310px; height: 310px; transform: translate(60px, -56px); }
+.portrait-photo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; border-radius: 0; object-fit: cover; object-position: center 35%; }
 .portrait-initials { z-index: 1; display: grid; width: 152px; height: 152px; place-items: center; border: 1px solid #ffffff8a; border-radius: 50%; background: #71865c; color: #f7f5ea; font-family: var(--font); font-size: 53px; font-weight: 500; letter-spacing: -.09em; }
 .portrait-caption { position: absolute; right: 15px; bottom: 14px; color: #627250; font-size: 8px; line-height: 1.7; text-align: right; }
 .profile-card-bottom { padding: 4px 1px 1px; }
