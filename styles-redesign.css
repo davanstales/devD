@@ -143,14 +143,14 @@ body::after {
 .tab-link:hover { transform: translateX(4px); }
 
 .tab-link.is-active {
-  background: var(--ink);
-  color: var(--lime);
+  background: var(--lime);
+  color: #1b1d19;
   box-shadow: 5px 5px 0 color-mix(in srgb, var(--lime) 35%, transparent);
 }
 
 .tab-link.is-active::before {
   border: 0;
-  background: var(--lime);
+  background: #1b1d19;
 }
 
 .tabs > .theme-toggle {
@@ -589,7 +589,21 @@ body::after {
 }
 
 .education-entry:last-child { border-bottom: 0; }
-.timeline-marker { background: var(--lime); }
+.timeline-marker {
+  background: transparent;
+}
+.timeline-marker::before {
+  border-color: var(--muted);
+  background: var(--surface-raised);
+}
+.timeline-marker::after {
+  background: var(--line);
+}
+.education-entry:hover .timeline-marker::before {
+  border-color: var(--coral);
+  background: var(--coral);
+  transform: scale(1.15);
+}
 
 .education-quote {
   border: 0;
