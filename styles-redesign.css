@@ -844,3 +844,8 @@ body::after {
     transition-duration: .01ms !important;
   }
 }
+
+.about-copy p {
+  text-align: justify;
+  text-align-last: left;
+}
