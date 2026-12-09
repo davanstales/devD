@@ -72,6 +72,14 @@ themeToggle.addEventListener("click", () => {
 });
 themeToggle.addEventListener("animationend", () => themeToggle.classList.remove("is-animating"));
 
+const exploreWorkButton = document.querySelector("#explore-work");
+exploreWorkButton.addEventListener("click", (event) => {
+  if (Math.random() < 0.01) {
+    event.preventDefault();
+    window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+  }
+});
+
 window.addEventListener("hashchange", showPage);
 showPage();
 
