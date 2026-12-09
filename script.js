@@ -20,15 +20,8 @@ function setTheme(theme) {
   themeMeta.setAttribute("content", isDark ? "#171a18" : "#f6f5f0");
 }
 
-function showPage() {
-  const requestedPage = window.location.hash.slice(1);
-  const pageId = pages.some((page) => page.id === requestedPage) ? requestedPage : "home";
-
+function setActivePage(pageId) {
   setMobileMenuOpen(false);
-
-  pages.forEach((page) => {
-    page.hidden = page.id !== pageId;
-  });
 
   pageLinks.forEach((link) => {
     const isActive = link.hash === `#${pageId}`;
@@ -40,9 +33,26 @@ function showPage() {
     }
   });
 
-  const pageName = pageLinks.find((link) => link.hash === `#${pageId}`).textContent;
-  document.title = pageId === "home" ? "Portfolio" : pageName;
+  const pageName = pageLinks.find((link) => link.hash === `#${pageId}`)?.textContent;
+  document.title = pageId === "home" ? "Portfolio" : pageName || "Portfolio";
 }
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  const visibleSections = entries
+    .filter((entry) => entry.isIntersecting)
+    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+  if (visibleSections.length) {
+    setActivePage(visibleSections[0].target.id);
+  }
+}, {
+  rootMargin: "-20% 0px -55% 0px",
+  threshold: [0.05, 0.25, 0.5],
+});
+
+pages.forEach((page) => {
+  sectionObserver.observe(page);
+});
 
 setTheme(window.localStorage.getItem("portfolio-theme") || "dark");
 mobileMenuToggle.addEventListener("click", () => {
@@ -81,8 +91,16 @@ exploreWorkButton.addEventListener("click", (event) => {
   }
 });
 
-window.addEventListener("hashchange", showPage);
-showPage();
+pageLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    setMobileMenuOpen(false);
+  });
+});
+
+const initialPage = pages.some((page) => `#${page.id}` === window.location.hash)
+  ? window.location.hash.slice(1)
+  : "home";
+setActivePage(initialPage);
 
 const typedNameText = document.querySelector("#typed-name-text");
 const typingCaret = document.querySelector(".typing-caret");
@@ -131,24 +149,26 @@ if (typedNameText && typingCaret) {
   }
 }
 
-const activePageObserver = new MutationObserver(() => {
-  const activePage = document.querySelector(".page-panel:not([hidden])");
-  if (!activePage) return;
-
-  activePage.classList.remove("is-entering");
-  void activePage.offsetWidth;
-  activePage.classList.add("is-entering");
-
-  activePage.querySelectorAll("article, .values-row article, .language-card, .tool-card, .work-card").forEach((item, index) => {
+pages.forEach((page) => {
+  page.classList.remove("is-entering");
+  page.querySelectorAll("article, .values-row article, .language-card, .tool-card, .work-card").forEach((item, index) => {
     item.style.animationDelay = `${Math.min(index * 55, 330)}ms`;
   });
 });
 
-activePageObserver.observe(document.querySelector("#main-content"), {
-  attributes: true,
-  subtree: true,
-  attributeFilter: ["hidden"],
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-entering");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  rootMargin: "0px 0px -12% 0px",
+  threshold: 0.12,
 });
+
+pages.forEach((page) => revealObserver.observe(page));
 
 const profileCard = document.querySelector(".profile-card");
 if (profileCard && window.matchMedia("(hover: hover)").matches) {
