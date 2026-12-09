@@ -1490,3 +1490,72 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Stabilize the home headline across every viewport. */
+.home-copy {
+  align-self: start;
+  width: 100%;
+  padding-top: 8px;
+}
+
+.home-copy h1 {
+  width: 100%;
+  margin: 0 0 16px;
+  text-align: left;
+  font-size: clamp(34px, 3.7vw, 44px);
+  letter-spacing: -.03em;
+  line-height: 1.08;
+}
+
+.home-copy .typed-name {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 1.08;
+}
+
+.home-role,
+.intro,
+.home-actions,
+.home-meta {
+  text-align: left;
+}
+
+.intro {
+  max-width: 470px;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .home-copy {
+    padding-top: 0;
+  }
+
+  .home-copy h1 {
+    font-size: clamp(28px, 7vw, 38px);
+  }
+
+  .intro {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-copy h1 {
+    font-size: clamp(24px, 7.2vw, 30px);
+  }
+
+  .home-role {
+    margin-top: 18px;
+  }
+
+  .home-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-copy h1 {
+    font-size: 22px;
+  }
+}
