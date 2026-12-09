@@ -156,7 +156,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin-bottom: 20px; font-family: var(--font); font-size: clamp(26px, 3.8vw, 36px); font-weight: 700; letter-spacing: -.035em; line-height: 1.25; }
 h1 span { color: var(--headline-accent); }
-.typed-name { display: inline; min-height: 1.25em; overflow-wrap: normal; }
+#typed-name-text,
+.typed-name { white-space: nowrap; }
+.typed-name { display: inline-block; min-height: 1.25em; overflow-wrap: normal; }
 .typing-caret { display: inline-block; width: 2px; height: .82em; margin-left: 4px; background: var(--headline-accent); vertical-align: -.04em; animation: typing-caret-blink .75s step-end infinite; }
 .typing-caret.is-finished { animation-duration: 1.15s; }
 @keyframes typing-caret-blink { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
@@ -388,7 +390,7 @@ h1 span { color: var(--headline-accent); }
   .tab-link { padding: 10px 11px; font-size: 11px; }
   .home-page { grid-template-columns: 1fr; gap: 38px; min-height: 0; margin: 22px 0; padding: 38px 28px 72px; }
   .home-copy { padding-left: 0; }
-  .home-copy h1 { font-size: clamp(22px, 6vw, 29px); }
+  .home-copy h1 { font-size: clamp(20px, 5.8vw, 29px); }
   .profile-card { width: min(100%, 420px); justify-self: center; }
   .portrait-art { height: 280px; }
   .home-meta { flex-wrap: wrap; gap: 10px 20px; margin-top: 32px; }
@@ -1290,7 +1292,7 @@ h1 {
   }
 
   .home-copy h1 {
-    font-size: clamp(32px, 9.5vw, 48px);
+    font-size: clamp(20px, 5.8vw, 28px);
   }
 
   .about-note > p {
@@ -1451,7 +1453,7 @@ h1 {
   }
 
   .home-copy h1 {
-    font-size: clamp(25px, 7vw, 30px);
+    font-size: clamp(20px, 6.2vw, 24px);
   }
 
   .typed-name {
