@@ -10,7 +10,9 @@ in a browser to preview it.
 - Replace the sample role, biography, location, project details, skills, and credentials
   in `index.html`.
 - Edit the programming-language and tool tiles in the Skills section to match what you use.
-- Replace the certificate picture placeholders with your certificate images, names, and dates.
+- The first certification card uses `images/cert 1.jpeg` and displays it automatically.
+  Update its name and date in `index.html`.
+- Replace the other certificate picture placeholders with your images, names, and dates.
 - Update the footer's social profile URLs in `index.html` if your profile links change.
 - Update the email address in the Message section of `index.html` and the `recipient`
   constant in `script.js` to the same address.

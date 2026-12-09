@@ -46,6 +46,17 @@ themeToggle.addEventListener("animationend", () => themeToggle.classList.remove(
 window.addEventListener("hashchange", showPage);
 showPage();
 
+document.querySelectorAll(".certificate-photo").forEach((photo) => {
+  const revealPhoto = () => {
+    if (photo.naturalWidth > 0) {
+      photo.parentElement.classList.add("has-photo");
+    }
+  };
+
+  photo.addEventListener("load", revealPhoto);
+  if (photo.complete) revealPhoto();
+});
+
 document.querySelector("#message-form").addEventListener("submit", (event) => {
   event.preventDefault();
 
