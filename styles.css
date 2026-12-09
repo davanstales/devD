@@ -961,6 +961,28 @@ h1 {
 }
 
 @media (max-width: 760px) {
+  .tabs {
+    position: sticky;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .tab-links {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-right: 54px;
+  }
+
+  .tabs > .theme-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
   html {
     scroll-padding-top: 82px;
   }
@@ -982,8 +1004,7 @@ h1 {
   }
 
   .tab-links {
-    overscroll-behavior-inline: contain;
-    scroll-padding-inline: 8px;
+    min-width: 0;
   }
 
   .tab-link {
@@ -995,7 +1016,7 @@ h1 {
   .tabs > .theme-toggle {
     width: 44px;
     height: 44px;
-    margin: 0 2px 0 6px;
+    margin: 0;
   }
 
   .home-page {
