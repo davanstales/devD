@@ -125,6 +125,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .tab-links { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .tab-links::-webkit-scrollbar { display: none; }
+.mobile-menu-toggle { display: none; }
 .tabs > .theme-toggle { flex: 0 0 auto; margin: 0 12px 0 8px; background: var(--paper); }
 .tab-link { flex: 0 0 auto; padding: 11px 14px; border-radius: 5px; color: var(--muted); font-family: var(--font); font-size: 12px; font-weight: 600; line-height: 1.7; transition: background .2s, color .2s, transform .2s; }
 .tab-link:hover { color: var(--ink); background: var(--surface-hover); }
@@ -884,6 +885,11 @@ h1 {
   50% { translate: 0 -7px; }
 }
 
+@keyframes menu-drop {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes section-reveal {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
@@ -958,29 +964,109 @@ h1 {
   .page-panel.is-entering .message-page {
     animation: none;
   }
+
+  .tabs.is-menu-open .tab-links {
+    animation: none;
+  }
 }
 
 @media (max-width: 760px) {
   .tabs {
     position: sticky;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    overflow: visible;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .mobile-menu-icon {
+    display: flex;
+    width: 18px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-menu-icon span {
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
   }
 
   .tab-links {
-    flex: 1 1 100%;
-    flex-wrap: wrap;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    z-index: 21;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px;
     overflow: visible;
-    padding-right: 54px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    box-shadow: 0 18px 42px #20231f20;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .tabs.is-menu-open .tab-links {
+    display: flex;
+    animation: menu-drop .2s ease both;
+  }
+
+  .tab-link {
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
   }
 
   .tabs > .theme-toggle {
-    position: absolute;
-    top: 50%;
-    right: 8px;
+    position: static;
+    flex: 0 0 auto;
     margin: 0;
-    transform: translateY(-50%);
+    background: var(--white);
+  }
+
+  .tabs > .theme-toggle {
+    width: 44px;
+    height: 44px;
   }
 
   html {
@@ -1033,6 +1119,10 @@ h1 {
     min-width: 0;
   }
 
+  .home-copy {
+    width: 100%;
+  }
+
   .home-copy h1 {
     font-size: clamp(38px, 10vw, 54px);
     line-height: 1.05;
@@ -1043,6 +1133,12 @@ h1 {
   .education-description,
   .message-intro > p:not(.eyebrow) {
     text-align: left;
+  }
+
+  .intro {
+    width: 100%;
+    max-width: none;
+    line-height: 1.7;
   }
 
   .home-actions {
@@ -1190,7 +1286,16 @@ h1 {
   }
 
   .home-copy h1 {
-    font-size: clamp(36px, 10vw, 48px);
+    font-size: clamp(32px, 9.5vw, 48px);
+  }
+
+  .about-note > p {
+    max-width: none;
+    text-align: left;
+  }
+
+  .about-copy p {
+    text-align: left;
   }
 
   .home-role {

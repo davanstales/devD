@@ -2,6 +2,14 @@ const pageLinks = [...document.querySelectorAll(".tab-link")];
 const pages = [...document.querySelectorAll(".page-panel")];
 const themeToggle = document.querySelector("#theme-toggle");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
+const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
+const pageNavigation = document.querySelector(".tabs");
+
+function setMobileMenuOpen(isOpen) {
+  mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  mobileMenuToggle.setAttribute("aria-label", isOpen ? "Close page navigation" : "Open page navigation");
+  pageNavigation.classList.toggle("is-menu-open", isOpen);
+}
 
 function setTheme(theme) {
   const isDark = theme === "dark";
@@ -15,6 +23,8 @@ function setTheme(theme) {
 function showPage() {
   const requestedPage = window.location.hash.slice(1);
   const pageId = pages.some((page) => page.id === requestedPage) ? requestedPage : "home";
+
+  setMobileMenuOpen(false);
 
   pages.forEach((page) => {
     page.hidden = page.id !== pageId;
@@ -34,6 +44,25 @@ function showPage() {
 }
 
 setTheme(window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light");
+mobileMenuToggle.addEventListener("click", () => {
+  setMobileMenuOpen(mobileMenuToggle.getAttribute("aria-expanded") !== "true");
+});
+pageNavigation.addEventListener("click", (event) => {
+  if (event.target.closest(".tab-link")) {
+    setMobileMenuOpen(false);
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenuToggle.getAttribute("aria-expanded") === "true") {
+    setMobileMenuOpen(false);
+    mobileMenuToggle.focus();
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!pageNavigation.contains(event.target)) {
+    setMobileMenuOpen(false);
+  }
+});
 themeToggle.addEventListener("click", () => {
   const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   setTheme(nextTheme);
