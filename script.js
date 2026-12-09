@@ -52,6 +52,6 @@ document.querySelector("#message-form").addEventListener("submit", (event) => {
   const formData = new FormData(event.currentTarget);
   const subject = `Portfolio message from ${formData.get("name")}`;
   const body = `${formData.get("message")}\n\nReply to: ${formData.get("email")}`;
-  const recipient = "your.email@example.com";
+  const recipient = "davidalanlano@gmail.com";
   window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
