@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">David Dela Cruz monogram</title>
+  <description id="description">A sky blue DC monogram with a navy background.</description>
+  <rect width="512" height="512" rx="128" fill="#20231f"/>
+  <circle cx="256" cy="256" r="206" fill="none" stroke="#87CEEB" stroke-width="18"/>
+  <path d="M142 138h82c91 0 146 43 146 118 0 75-55 118-146 118h-82V138zm72 64v108h12c46 0 72-19 72-54 0-35-26-54-72-54h-12z" fill="#87CEEB"/>
+  <path d="M370 174c-29-30-66-45-111-45-73 0-124 52-124 127s51 127 124 127c45 0 82-15 111-45l-42-42c-15 17-37 27-63 27-40 0-67-27-67-67s27-67 67-67c26 0 48 10 63 27l42-42z" fill="#20231f" stroke="#87CEEB" stroke-width="14" stroke-linejoin="round"/>
+</svg>

@@ -17,7 +17,7 @@ function setTheme(theme) {
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
   themeToggle.setAttribute("title", `Switch to ${isDark ? "light" : "dark"} mode`);
-  themeMeta.setAttribute("content", isDark ? "#171a18" : "#f6f5f0");
+  themeMeta.setAttribute("content", isDark ? "#171916" : "#f1eee5");
 }
 
 function setActivePage(pageId) {

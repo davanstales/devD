@@ -7,7 +7,7 @@
   --ink: #1b1d19;
   --muted: #696d64;
   --line: #d7d3c7;
-  --lime: #d7ff63;
+  --lime: #87ceeb;
   --coral: #f06f55;
   --sky: #9dc9cf;
   --shadow: 0 18px 50px rgba(27, 29, 25, 0.10);
@@ -20,7 +20,7 @@
   --ink: #f2efe4;
   --muted: #aaaea3;
   --line: #3b4037;
-  --lime: #d7ff63;
+  --lime: #87ceeb;
   --coral: #ff8065;
   --sky: #82bdc5;
   --shadow: 0 20px 55px rgba(0, 0, 0, 0.26);
@@ -478,7 +478,7 @@ body::after {
   font-weight: 700;
 }
 
-.note-caption { color: #4d553b; }
+.note-caption { color: #4d6b7a; }
 
 .about-copy {
   padding: 28px;
